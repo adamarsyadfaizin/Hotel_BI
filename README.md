@@ -215,4 +215,5 @@ scripts/                 skrip Python pembantu
 - [Laporan Final Project](docs/laporan/Kelompok2_Laporan_Final_Project.pdf): dokumentasi lengkap beserta analisis setiap visual
 - [Laporan 1 - Langkah Pengerjaan](docs/laporan/Kelompok2_Laporan1_Langkah_Pengerjaan.pdf)
 - [Laporan 2 - Struktur Database](docs/laporan/Kelompok2_Laporan2_Struktur_Database.pdf)
+- [Proyek di LinkedIn](https://www.linkedin.com/in/moch-adam-arsyad-faizin-977566327/details/projects/)
 - [Slide presentasi](docs/presentasi/Kelompok2_Presentasi_Hotel_BI.pptx)
