@@ -1,0 +1,21 @@
+# File kerja pribadi: sumber laporan Word, cadangan, zip
+_lokal/
+*.zip
+
+# Cadangan dan file sementara
+*.bak
+*.tmp
+~$*
+__pycache__/
+*.log
+
+# Rahasia
+.env
+*.pgpass
+
+# Sistem dan editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

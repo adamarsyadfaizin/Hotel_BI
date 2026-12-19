@@ -1,0 +1,11 @@
+booking	agent_id	agent
+booking	assigned_room_type	room_type
+booking	channel_id	distribution_channel
+booking	company_id	company
+booking	country_code	country
+booking	customer_type_id	customer_type
+booking	deposit_type_id	deposit_type
+booking	hotel_id	hotel
+booking	meal_code	meal_plan
+booking	reserved_room_type	room_type
+booking	segment_id	market_segment

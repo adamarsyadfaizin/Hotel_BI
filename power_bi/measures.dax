@@ -1,0 +1,39 @@
+// Measure KPI Dashboard Hotel - Kelompok 2
+DEFINE
+    // ---------- fact_booking (transactional) ----------
+    MEASURE fact_booking[Total Bookings] = COUNTROWS ( fact_booking )
+    MEASURE fact_booking[Canceled Bookings] = SUM ( fact_booking[is_canceled] )
+    MEASURE fact_booking[Cancellation Rate] =
+        DIVIDE ( [Canceled Bookings], [Total Bookings] )
+    MEASURE fact_booking[Room Revenue] = SUM ( fact_booking[room_revenue] )
+    MEASURE fact_booking[Room Nights Sold] =
+        CALCULATE ( SUM ( fact_booking[total_nights] ), fact_booking[is_canceled] = 0 )
+    MEASURE fact_booking[Average Daily Rate] = DIVIDE ( [Room Revenue], [Room Nights Sold] )
+    MEASURE fact_booking[ALOS] =
+        DIVIDE ( [Room Nights Sold], CALCULATE ( [Total Bookings], fact_booking[is_canceled] = 0 ) )
+    MEASURE fact_booking[Avg Lead Time] = AVERAGE ( fact_booking[lead_time] )
+    MEASURE fact_booking[Bookings by Booking Date] =
+        CALCULATE ( [Total Bookings], USERELATIONSHIP ( fact_booking[booking_date_key], dim_date[date_key] ) )
+    // ---------- fact_daily_occupancy (periodic snapshot) ----------
+    MEASURE fact_daily_occupancy[Avg Rooms Occupied] = AVERAGE ( fact_daily_occupancy[rooms_occupied] )
+    MEASURE fact_daily_occupancy[Avg Guests In House] = AVERAGE ( fact_daily_occupancy[guests_in_house] )
+    // ---------- fact_booking_lifecycle (accumulating snapshot) ----------
+    MEASURE fact_booking_lifecycle[Avg Days Booking to Cancel] =
+        AVERAGE ( fact_booking_lifecycle[days_booking_to_cancel] )
+    MEASURE fact_booking_lifecycle[No-Show Rate] =
+        DIVIDE ( SUM ( fact_booking_lifecycle[is_no_show] ), COUNTROWS ( fact_booking_lifecycle ) )
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_hotel[hotel_name],
+    "Total Bookings", [Total Bookings],
+    "Cancellation Rate", [Cancellation Rate],
+    "Room Revenue", [Room Revenue],
+    "Room Nights Sold", [Room Nights Sold],
+    "Average Daily Rate", [Average Daily Rate],
+    "ALOS", [ALOS],
+    "Avg Lead Time", [Avg Lead Time],
+    "Avg Rooms Occupied", [Avg Rooms Occupied],
+    "Avg Days Booking to Cancel", [Avg Days Booking to Cancel],
+    "No-Show Rate", [No-Show Rate]
+)

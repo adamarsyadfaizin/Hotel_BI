@@ -1,0 +1,110 @@
+dim_agent	1	agent_key	INTEGER	PK	NO
+dim_agent	2	agent_id	INTEGER	UQ	NO
+dim_agent	3	agent_name	VARCHAR(30)		NO
+dim_agent	4	agent_tier	VARCHAR(10)		NO
+dim_agent	5	valid_from	DATE	UQ	NO
+dim_agent	6	valid_to	DATE		NO
+dim_agent	7	is_current	BOOLEAN		NO
+dim_booking_profile	1	profile_key	INTEGER	PK	NO
+dim_booking_profile	2	meal_code	VARCHAR(10)	UQ	NO
+dim_booking_profile	3	meal_name	VARCHAR(40)		NO
+dim_booking_profile	4	deposit_type	VARCHAR(20)	UQ	NO
+dim_booking_profile	5	customer_type	VARCHAR(20)	UQ	NO
+dim_booking_profile	6	guest_status	VARCHAR(10)	UQ	NO
+dim_country	1	country_key	INTEGER	PK	NO
+dim_country	2	country_code	CHAR(3)	UQ	NO
+dim_country	3	country_name	VARCHAR(60)		NO
+dim_country	4	continent	VARCHAR(20)		NO
+dim_country	5	updated_at	TIMESTAMP WITHOUT TIME ZONE		NO
+dim_date	1	date_key	INTEGER	PK	NO
+dim_date	2	full_date	DATE	UQ	NO
+dim_date	3	day_of_month	SMALLINT		NO
+dim_date	4	day_name	VARCHAR(10)		NO
+dim_date	5	day_of_week	SMALLINT		NO
+dim_date	6	is_weekend	BOOLEAN		NO
+dim_date	7	week_of_year	SMALLINT		NO
+dim_date	8	month_num	SMALLINT		NO
+dim_date	9	month_name	VARCHAR(10)		NO
+dim_date	10	month_short	CHAR(3)		NO
+dim_date	11	year_month	CHAR(7)		NO
+dim_date	12	quarter	CHAR(2)		NO
+dim_date	13	year	SMALLINT		NO
+dim_distribution_channel	1	channel_key	INTEGER	PK	NO
+dim_distribution_channel	2	channel_id	SMALLINT	UQ	NO
+dim_distribution_channel	3	channel_name	VARCHAR(20)		NO
+dim_hotel	1	hotel_key	INTEGER	PK	NO
+dim_hotel	2	hotel_id	SMALLINT	UQ	NO
+dim_hotel	3	hotel_name	VARCHAR(30)		NO
+dim_hotel	4	hotel_type	VARCHAR(10)		NO
+dim_hotel	5	location	VARCHAR(30)		NO
+dim_hotel	6	updated_at	TIMESTAMP WITHOUT TIME ZONE		NO
+dim_market_segment	1	segment_key	INTEGER	PK	NO
+dim_market_segment	2	segment_id	SMALLINT	UQ	NO
+dim_market_segment	3	segment_name	VARCHAR(20)		NO
+dim_room_type	1	room_type_key	INTEGER	PK	NO
+dim_room_type	2	room_type_code	CHAR(1)	UQ	NO
+dim_room_type	3	description	VARCHAR(40)		NO
+etl_log	1	log_id	INTEGER	PK	NO
+etl_log	2	package_name	VARCHAR(40)		NO
+etl_log	3	started_at	TIMESTAMP WITHOUT TIME ZONE		NO
+etl_log	4	finished_at	TIMESTAMP WITHOUT TIME ZONE		YES
+etl_log	5	rows_inserted	INTEGER		YES
+etl_log	6	rows_updated	INTEGER		YES
+etl_log	7	note	TEXT		YES
+fact_booking	1	booking_id	INTEGER	PK	NO
+fact_booking	2	booking_date_key	INTEGER	FK	NO
+fact_booking	3	arrival_date_key	INTEGER	FK	NO
+fact_booking	4	hotel_key	INTEGER	FK	NO
+fact_booking	5	country_key	INTEGER	FK	NO
+fact_booking	6	agent_key	INTEGER	FK	NO
+fact_booking	7	segment_key	INTEGER	FK	NO
+fact_booking	8	channel_key	INTEGER	FK	NO
+fact_booking	9	reserved_room_key	INTEGER	FK	NO
+fact_booking	10	assigned_room_key	INTEGER	FK	NO
+fact_booking	11	profile_key	INTEGER	FK	NO
+fact_booking	12	lead_time	INTEGER		NO
+fact_booking	13	weekend_nights	SMALLINT		NO
+fact_booking	14	week_nights	SMALLINT		NO
+fact_booking	15	total_nights	SMALLINT		NO
+fact_booking	16	adults	SMALLINT		NO
+fact_booking	17	children	SMALLINT		NO
+fact_booking	18	babies	SMALLINT		NO
+fact_booking	19	total_guests	SMALLINT		NO
+fact_booking	20	adr	NUMERIC(8,2)		NO
+fact_booking	21	room_revenue	NUMERIC(12,2)		NO
+fact_booking	22	is_canceled	SMALLINT		NO
+fact_booking	23	is_room_changed	SMALLINT		NO
+fact_booking	24	booking_changes	SMALLINT		NO
+fact_booking	25	special_requests	SMALLINT		NO
+fact_booking	26	parking_spaces	SMALLINT		NO
+fact_booking	27	days_in_waiting_list	SMALLINT		NO
+fact_booking	28	loaded_at	TIMESTAMP WITHOUT TIME ZONE		NO
+fact_booking_lifecycle	1	booking_id	INTEGER	PK	NO
+fact_booking_lifecycle	2	hotel_key	INTEGER	FK	NO
+fact_booking_lifecycle	3	agent_key	INTEGER	FK	NO
+fact_booking_lifecycle	4	segment_key	INTEGER	FK	NO
+fact_booking_lifecycle	5	booking_date_key	INTEGER	FK	NO
+fact_booking_lifecycle	6	arrival_date_key	INTEGER	FK	NO
+fact_booking_lifecycle	7	cancel_date_key	INTEGER	FK	YES
+fact_booking_lifecycle	8	checkin_date_key	INTEGER	FK	YES
+fact_booking_lifecycle	9	checkout_date_key	INTEGER	FK	YES
+fact_booking_lifecycle	10	current_status	VARCHAR(10)		NO
+fact_booking_lifecycle	11	days_booking_to_arrival	INTEGER		NO
+fact_booking_lifecycle	12	days_booking_to_cancel	INTEGER		YES
+fact_booking_lifecycle	13	days_cancel_before_arrival	INTEGER		YES
+fact_booking_lifecycle	14	nights_stayed	SMALLINT		YES
+fact_booking_lifecycle	15	is_canceled	SMALLINT		NO
+fact_booking_lifecycle	16	is_no_show	SMALLINT		NO
+fact_booking_lifecycle	17	is_completed	SMALLINT		NO
+fact_booking_lifecycle	18	first_loaded_at	TIMESTAMP WITHOUT TIME ZONE		NO
+fact_booking_lifecycle	19	last_updated_at	TIMESTAMP WITHOUT TIME ZONE		NO
+fact_daily_occupancy	1	date_key	INTEGER	PK,FK	NO
+fact_daily_occupancy	2	hotel_key	INTEGER	PK,FK	NO
+fact_daily_occupancy	3	rooms_occupied	INTEGER		NO
+fact_daily_occupancy	4	guests_in_house	INTEGER		NO
+fact_daily_occupancy	5	room_revenue	NUMERIC(12,2)		NO
+fact_daily_occupancy	6	arrivals	INTEGER		NO
+fact_daily_occupancy	7	departures	INTEGER		NO
+fact_daily_occupancy	8	new_bookings	INTEGER		NO
+fact_daily_occupancy	9	cancellations	INTEGER		NO
+fact_daily_occupancy	10	loaded_at	TIMESTAMP WITHOUT TIME ZONE		NO

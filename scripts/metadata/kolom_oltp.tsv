@@ -1,0 +1,89 @@
+agent	1	agent_id	INTEGER	PK	NO
+agent	2	agent_name	VARCHAR(30)		NO
+agent	3	agent_tier	VARCHAR(10)		NO
+agent	4	updated_at	TIMESTAMP WITHOUT TIME ZONE		NO
+booking	1	booking_id	INTEGER	PK	NO
+booking	2	hotel_id	SMALLINT	FK	NO
+booking	3	booking_date	DATE		NO
+booking	4	arrival_date	DATE		NO
+booking	5	lead_time	INTEGER		NO
+booking	6	stays_weekend_nights	SMALLINT		NO
+booking	7	stays_week_nights	SMALLINT		NO
+booking	8	adults	SMALLINT		NO
+booking	9	children	SMALLINT		NO
+booking	10	babies	SMALLINT		NO
+booking	11	meal_code	VARCHAR(10)	FK	NO
+booking	12	country_code	CHAR(3)	FK	NO
+booking	13	segment_id	SMALLINT	FK	NO
+booking	14	channel_id	SMALLINT	FK	NO
+booking	15	is_repeated_guest	BOOLEAN		NO
+booking	16	previous_cancellations	SMALLINT		NO
+booking	17	previous_bookings_not_canceled	SMALLINT		NO
+booking	18	reserved_room_type	CHAR(1)	FK	NO
+booking	19	assigned_room_type	CHAR(1)	FK	NO
+booking	20	booking_changes	SMALLINT		NO
+booking	21	deposit_type_id	SMALLINT	FK	NO
+booking	22	agent_id	INTEGER	FK	YES
+booking	23	company_id	INTEGER	FK	YES
+booking	24	days_in_waiting_list	SMALLINT		NO
+booking	25	customer_type_id	SMALLINT	FK	NO
+booking	26	adr	NUMERIC(8,2)		NO
+booking	27	required_car_parking_spaces	SMALLINT		NO
+booking	28	total_of_special_requests	SMALLINT		NO
+booking	29	reservation_status	VARCHAR(10)		NO
+booking	30	reservation_status_date	DATE		NO
+booking	31	created_at	TIMESTAMP WITHOUT TIME ZONE		NO
+booking	32	updated_at	TIMESTAMP WITHOUT TIME ZONE		NO
+company	1	company_id	INTEGER	PK	NO
+company	2	company_name	VARCHAR(30)		NO
+country	1	country_code	CHAR(3)	PK	NO
+country	2	country_name	VARCHAR(60)		NO
+country	3	continent	VARCHAR(20)		NO
+customer_type	1	customer_type_id	SMALLINT	PK	NO
+customer_type	2	customer_type_name	VARCHAR(20)	UQ	NO
+deposit_type	1	deposit_type_id	SMALLINT	PK	NO
+deposit_type	2	deposit_name	VARCHAR(20)	UQ	NO
+distribution_channel	1	channel_id	SMALLINT	PK	NO
+distribution_channel	2	channel_name	VARCHAR(20)	UQ	NO
+hotel	1	hotel_id	SMALLINT	PK	NO
+hotel	2	hotel_name	VARCHAR(30)	UQ	NO
+hotel	3	hotel_type	VARCHAR(10)		NO
+hotel	4	location	VARCHAR(30)		NO
+market_segment	1	segment_id	SMALLINT	PK	NO
+market_segment	2	segment_name	VARCHAR(20)	UQ	NO
+meal_plan	1	meal_code	VARCHAR(10)	PK	NO
+meal_plan	2	meal_name	VARCHAR(40)		NO
+raw_hotel_booking	1	hotel	TEXT		YES
+raw_hotel_booking	2	is_canceled	TEXT		YES
+raw_hotel_booking	3	lead_time	TEXT		YES
+raw_hotel_booking	4	arrival_date_year	TEXT		YES
+raw_hotel_booking	5	arrival_date_month	TEXT		YES
+raw_hotel_booking	6	arrival_date_week_number	TEXT		YES
+raw_hotel_booking	7	arrival_date_day_of_month	TEXT		YES
+raw_hotel_booking	8	stays_in_weekend_nights	TEXT		YES
+raw_hotel_booking	9	stays_in_week_nights	TEXT		YES
+raw_hotel_booking	10	adults	TEXT		YES
+raw_hotel_booking	11	children	TEXT		YES
+raw_hotel_booking	12	babies	TEXT		YES
+raw_hotel_booking	13	meal	TEXT		YES
+raw_hotel_booking	14	country	TEXT		YES
+raw_hotel_booking	15	market_segment	TEXT		YES
+raw_hotel_booking	16	distribution_channel	TEXT		YES
+raw_hotel_booking	17	is_repeated_guest	TEXT		YES
+raw_hotel_booking	18	previous_cancellations	TEXT		YES
+raw_hotel_booking	19	previous_bookings_not_canceled	TEXT		YES
+raw_hotel_booking	20	reserved_room_type	TEXT		YES
+raw_hotel_booking	21	assigned_room_type	TEXT		YES
+raw_hotel_booking	22	booking_changes	TEXT		YES
+raw_hotel_booking	23	deposit_type	TEXT		YES
+raw_hotel_booking	24	agent	TEXT		YES
+raw_hotel_booking	25	company	TEXT		YES
+raw_hotel_booking	26	days_in_waiting_list	TEXT		YES
+raw_hotel_booking	27	customer_type	TEXT		YES
+raw_hotel_booking	28	adr	TEXT		YES
+raw_hotel_booking	29	required_car_parking_spaces	TEXT		YES
+raw_hotel_booking	30	total_of_special_requests	TEXT		YES
+raw_hotel_booking	31	reservation_status	TEXT		YES
+raw_hotel_booking	32	reservation_status_date	TEXT		YES
+room_type	1	room_type_code	CHAR(1)	PK	NO
+room_type	2	description	VARCHAR(40)		NO

@@ -1,0 +1,9 @@
+* text=auto
+*.sh   text eol=lf
+*.ktr  text eol=lf
+*.kjb  text eol=lf
+*.csv  -text
+*.pbix binary
+*.pdf  binary
+*.png  binary
+*.pptx binary
